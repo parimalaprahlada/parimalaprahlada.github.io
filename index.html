@@ -99,7 +99,7 @@
   @keyframes rise{ to{ opacity:1; transform:translateY(0);} }
   .d1{animation-delay:.02s;} .d2{animation-delay:.10s;} .d3{animation-delay:.18s;}
   .d4{animation-delay:.26s;} .d5{animation-delay:.34s;} .d6{animation-delay:.42s;}
-  .d7{animation-delay:.50s;} .d8{animation-delay:.58s;}
+  .d7{animation-delay:.50s;} .d8{animation-delay:.58s;} .d9{animation-delay:.66s;}
 
   @media (prefers-reduced-motion: reduce){
     .reveal{ opacity:1; transform:none; animation:none; }
@@ -291,6 +291,78 @@
   .condensed .role-title{ font-size:15px; }
   .condensed p{ margin:6px 0 0; font-size:13.8px; color:var(--muted); }
 
+  /* ---------- Projects ---------- */
+  .projects{ display:flex; flex-direction:column; gap:18px; }
+  .project-card{
+    background:#fff;
+    border:1px solid var(--panel-line);
+    border-radius:var(--radius);
+    padding:20px 22px;
+  }
+  .project-card.featured{
+    border:1.5px solid var(--accent);
+    background:linear-gradient(180deg, var(--accent-soft) 0%, #fff 70px);
+    box-shadow:0 4px 18px rgba(31,78,95,0.10);
+    position:relative;
+  }
+  .featured-badge{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    font-weight:600;
+    color:#fff;
+    background:var(--accent);
+    padding:3px 10px;
+    border-radius:20px;
+    letter-spacing:.03em;
+    white-space:nowrap;
+  }
+  .project-head{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:6px 16px;
+    margin-bottom:8px;
+  }
+  .project-title{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size:16.5px;
+    color:var(--ink);
+  }
+  .project-status{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11.5px;
+    color:var(--amber);
+    border:1px solid #E4CDA6;
+    background:#FBF3E7;
+    padding:2px 9px;
+    border-radius:20px;
+    white-space:nowrap;
+  }
+  .project-desc{
+    font-size:14.5px;
+    color:#2B2F28;
+    margin:8px 0 12px;
+  }
+  .project-tags{ display:flex; flex-wrap:wrap; gap:7px; margin-bottom:14px; }
+  .project-tags .tag{ font-size:11px; padding:3px 9px; }
+  .video-slot{
+    border:1.5px dashed var(--panel-line);
+    border-radius:8px;
+    background:var(--panel);
+    padding:22px;
+    text-align:center;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    color:var(--muted);
+    margin-bottom:12px;
+  }
+  .video-slot b{ color:var(--muted-2); }
+  .project-links{ display:flex; gap:14px; font-family:'JetBrains Mono', monospace; font-size:12.5px; }
+  .project-links a{ text-decoration:none; }
+  .project-links a::before{ content:"→ "; }
+
   /* ---------- Education ---------- */
   .edu-list{ list-style:none; margin:0; padding:0; }
   .edu-list li{
@@ -341,6 +413,7 @@
       <p class="role-line">Platform Engineer <span class="sep">·</span> DevSecOps <span class="sep">·</span> Gen AI &amp; Agentic AI</p>
       <div class="contact-row">
         <a href="mailto:parimalaprahlada@gmail.com">parimalaprahlada@gmail.com</a>
+        <span>+91 98864 96472</span>
         <span>Bengaluru, India</span>
       </div>
       <div class="tags">
@@ -356,7 +429,7 @@
 
     <section class="summary reveal d2">
       <p class="eyebrow">summary:</p>
-      <p>Platform Engineer and DevSecOps specialist with 18+ years of experience designing CI/CD pipelines, leading cloud and tooling migrations, and running production-grade infrastructure at scale. Recently completed an intensive Gen AI &amp; Data Science bootcamp (12+ applied projects, 8-week virtual internship) and a dedicated AI Agents bootcamp covering LangGraph, CrewAI, smolagents, LlamaIndex, and n8n, adding Python, Machine Learning, Deep Learning, NLP, Generative AI, and Agentic AI to a strong automation and systems foundation. Looking to apply this combined skill set in Platform Engineering, DevSecOps/SRE, MLOps, or AI-enablement roles.</p>
+      <p>Platform Engineer and DevSecOps specialist with 18+ years of experience designing CI/CD pipelines, leading cloud and tooling migrations, and running production-grade infrastructure at scale. Recently completed an intensive Gen AI &amp; Data Science bootcamp (12+ applied projects, 8-week virtual internship), adding Python, Machine Learning, Deep Learning, NLP, Generative AI, and Agentic AI to a strong automation and systems foundation, along with a dedicated AI Agents bootcamp covering LangGraph, CrewAI, smolagents, LlamaIndex, and n8n. Looking to apply this combined skill set in Platform Engineering, DevSecOps/SRE, MLOps, or AI-enablement roles.</p>
     </section>
 
     <section class="reveal d3">
@@ -397,6 +470,52 @@
     </section>
 
     <section class="reveal d5">
+      <p class="eyebrow">projects:</p>
+      <div class="projects">
+
+        <div class="project-card featured">
+          <div class="project-head">
+            <div class="project-title">Self-Correcting RAG Agent</div>
+            <span class="featured-badge">★ Flagship Project</span>
+          </div>
+          <p class="project-desc">Standard RAG retrieves blindly, never checks whether retrieved documents are relevant, never checks whether the answer is grounded, and guesses fluently instead of admitting it doesn't know. This project fixes all four with a self-correcting pipeline — orchestrated as a graph instead of a single-pass script.</p>
+          <div class="project-tags">
+            <span class="tag">LangGraph</span>
+            <span class="tag">Chroma</span>
+            <span class="tag">HuggingFace Embeddings</span>
+            <span class="tag">Corrective RAG</span>
+            <span class="tag">Groq</span>
+          </div>
+
+        <div class="project-card">
+          <div class="project-head">
+            <div class="project-title">Mock Interview Coach</div>
+            <span class="project-status">demo video coming soon</span>
+          </div>
+          <p class="project-desc">An AI agent that conducts a role-specific technical interview — asking one question at a time, remembering everything asked so far, and adapting follow-ups based on the candidate's answers.</p>
+          <div class="project-tags">
+            <span class="tag">LangChain</span>
+            <span class="tag">ChatPromptTemplate</span>
+            <span class="tag">RunnableWithMessageHistory</span>
+            <span class="tag">Conversational Memory</span>
+          </div>
+
+        <div class="project-card">
+          <div class="project-head">
+            <div class="project-title">Guardrails 101</div>
+            <span class="project-status">demo video coming soon</span>
+          </div>
+          <p class="project-desc">A transparent, five-stage guardrail pipeline built in front of an LLM-powered cooking assistant — designed to actually understand how guardrails work end-to-end, rather than wiring one up from a pre-built framework.</p>
+          <div class="project-tags">
+            <span class="tag">Guardrails</span>
+            <span class="tag">LLM Safety</span>
+            <span class="tag">Prompt Engineering</span>
+          </div>
+
+      </div>
+    </section>
+
+    <section class="reveal d6">
       <p class="eyebrow">experience:</p>
 
       <div class="role">
@@ -453,7 +572,7 @@
       </div>
     </section>
 
-    <section class="reveal d6">
+    <section class="reveal d7">
       <p class="eyebrow">earlier_experience: # condensed</p>
       <div class="condensed">
         <div class="crole">
@@ -487,7 +606,7 @@
       </div>
     </section>
 
-    <section class="reveal d7">
+    <section class="reveal d8">
       <p class="eyebrow">education:</p>
       <ul class="edu-list">
         <li>Master of Computer Applications (MCA) — Bharathidasan University, Trichy</li>
@@ -495,7 +614,7 @@
       </ul>
     </section>
 
-    <footer class="foot reveal d8">
+    <footer class="foot reveal d9">
       last updated July 2026 · built with html &amp; css
     </footer>
 
